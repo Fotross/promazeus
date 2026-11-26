@@ -39,7 +39,7 @@ At one-second cadence, one device produces:
 7 metrics × 60 × 60 × 24 × 365 = 220,752,000 raw samples/year
 ```
 
-For `N` devices, multiply that count by `N`. A planning estimate of **150–300 bytes per raw sample**, including the table tuple, labels, and the primary query index but excluding WAL, replicas, free space, and backups, gives:
+For `N` devices, multiply that count by `N`. A working planning estimate of **150–300 decimal bytes per raw sample**, including the table tuple, JSONB labels, and the two application indexes on `metric_samples` (`service_id, metric_name, ts` and `service_id, ts, sample_kind`) but excluding WAL, replicas, free space, and backups, gives:
 
 | Fleet | Raw samples/year | Planning storage |
 | ---: | ---: | ---: |
@@ -48,7 +48,9 @@ For `N` devices, multiply that count by `N`. A planning estimate of **150–300 
 | 1,000 devices | 220.8B | 33.1–66.2 TB |
 | 10,000 devices | 2.21T | 331–662 TB |
 
-These are capacity-planning numbers, not a billing quote. The JSON labels and indexes make the real value workload-dependent. For an illustrative storage-only estimate, applying **$0.10–$0.30 per GB-month** to the uncompressed 1,000-device range gives approximately **$3,300–$19,900 per month**, or **$40,000–$239,000 per year**. This excludes compute, IOPS, WAL, replicas, backups, egress, support, and managed-service overhead; actual provider pricing and compression must be measured before approval. Run `scripts/compression-benchmark.sql` on representative labels and measure heap, index, WAL, replica, and backup growth separately. Retaining only compacted historical data or using a metrics-native backend changes the estimate materially.
+These are calculated raw-retention planning numbers, not a measured capacity result or billing quote. The values use decimal units: for example, `220,752,000 × 1,000 × 150–300` bytes is approximately **33.1–66.2 TB**, or **30.1–60.3 TiB**, before operational headroom. JSONB label size, metric-name length, PostgreSQL page fill, index growth, TimescaleDB chunk metadata, and TOAST make the real value workload-dependent. The estimate also excludes `metric_samples_rollup`, the five-minute/hourly/daily continuous aggregates, and any compression savings or overhead.
+
+For an illustrative storage-only estimate, applying **$0.10–$0.30 per decimal GB-month** to the uncompressed 1,000-device range gives approximately **$3,300–$19,900 per month**, or **$40,000–$239,000 per year**. This excludes compute, IOPS, WAL, replicas, backups, egress, support, managed-service overhead, and aggregate storage. It is a sensitivity calculation, not a current provider quote. Run `scripts/compression-benchmark.sql` on representative labels and measure heap, index, WAL, replica, aggregate, and backup growth separately before approving production capacity. Retaining only compacted historical data or using a metrics-native backend changes the estimate materially.
 
 The estimates intentionally show why one-second raw retention for a 1,000-device fleet is not the long-term production design. A production rollout should define the exact-retention window, aggregate retention, compression policy, and capacity headroom before committing to this topology.
 
