@@ -1,0 +1,7 @@
+FROM scratch
+COPY ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY promazeus /promazeus
+COPY demo-metrics /demo-metrics
+USER 65532:65532
+EXPOSE 8080 9100
+ENTRYPOINT ["/promazeus"]

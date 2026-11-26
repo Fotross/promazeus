@@ -1,0 +1,51 @@
+[
+  {
+    "dashboard": "promazeus-load",
+    "panel": "Ingestion throughput (samples/s)",
+    "frames": 1,
+    "points": 19,
+    "numeric_series": 2
+  },
+  {
+    "dashboard": "promazeus-load",
+    "panel": "Grafana chart latency (p95 of four requests per observation)",
+    "frames": 1,
+    "points": 19,
+    "numeric_series": 2
+  },
+  {
+    "dashboard": "promazeus-load",
+    "panel": "Stack CPU (Docker snapshots; 100% = one core)",
+    "frames": 1,
+    "points": 19,
+    "numeric_series": 2
+  },
+  {
+    "dashboard": "promazeus-load",
+    "panel": "Stack memory (% of Docker memory; snapshots)",
+    "frames": 1,
+    "points": 19,
+    "numeric_series": 2
+  },
+  {
+    "dashboard": "promazeus-load",
+    "panel": "Concurrent simulated services",
+    "frames": 1,
+    "points": 19,
+    "numeric_series": 2
+  },
+  {
+    "dashboard": "promazeus-load",
+    "panel": "Observed errors (scrape status and chart requests)",
+    "frames": 1,
+    "points": 19,
+    "numeric_series": 2
+  },
+  {
+    "dashboard": "promazeus",
+    "panel": "Metric values",
+    "frames": 1,
+    "points": 3,
+    "numeric_series": 7
+  }
+]

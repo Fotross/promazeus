@@ -1,0 +1,62 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    pull_policy: missing
+    environment:
+      POSTGRES_DB: promazeus
+      POSTGRES_USER: promazeus
+      POSTGRES_PASSWORD: promazeus
+    ports: ["5432:5432"]
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+      - ./migrations/application.sql:/docker-entrypoint-initdb.d/001_application.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promazeus -d promazeus"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  promazeus:
+    build: .
+    image: promazeus-promazeus
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://promazeus:promazeus@timescaledb:5432/promazeus?sslmode=disable
+      HTTP_ADDR: :8080
+      COMPACTION_ENABLED: "true"
+      COMPACTION_AFTER: 1h
+      COMPACTION_BUCKET: 30s
+      COMPACTION_INTERVAL: 1m
+    ports: ["8080:8080"]
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+
+  demo-metrics:
+    build: .
+    image: promazeus-promazeus
+    pull_policy: never
+    entrypoint: ["/demo-metrics"]
+    restart: unless-stopped
+    ports: ["9100:9100"]
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    pull_policy: missing
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["3000:3000"]
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+
+volumes:
+  timescaledb_data:
+  grafana_data:

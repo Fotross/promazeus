@@ -1,0 +1,365 @@
+{
+  "uid": "promazeus-load",
+  "title": "Promazeus Load Test Results",
+  "schemaVersion": 39,
+  "version": 4,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "bucket_interval",
+        "label": "Query interval",
+        "type": "interval",
+        "query": "1s,5s,10s,30s,1m,5m,15m,30m,1h,6h,12h,1d",
+        "auto": true,
+        "auto_count": 1000,
+        "auto_min": "1s",
+        "current": {
+          "selected": false,
+          "text": "30s",
+          "value": "30s"
+        },
+        "options": [
+          {
+            "selected": false,
+            "text": "auto",
+            "value": "$__auto_interval_bucket_interval"
+          },
+          {
+            "selected": false,
+            "text": "1s",
+            "value": "1s"
+          },
+          {
+            "selected": false,
+            "text": "5s",
+            "value": "5s"
+          },
+          {
+            "selected": false,
+            "text": "10s",
+            "value": "10s"
+          },
+          {
+            "selected": true,
+            "text": "30s",
+            "value": "30s"
+          },
+          {
+            "selected": false,
+            "text": "1m",
+            "value": "1m"
+          },
+          {
+            "selected": false,
+            "text": "5m",
+            "value": "5m"
+          },
+          {
+            "selected": false,
+            "text": "15m",
+            "value": "15m"
+          },
+          {
+            "selected": false,
+            "text": "30m",
+            "value": "30m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          },
+          {
+            "selected": false,
+            "text": "6h",
+            "value": "6h"
+          },
+          {
+            "selected": false,
+            "text": "12h",
+            "value": "12h"
+          },
+          {
+            "selected": false,
+            "text": "1d",
+            "value": "1d"
+          }
+        ],
+        "hide": 0,
+        "refresh": 2,
+        "skipUrlSync": false
+      },
+      {
+        "name": "run_id",
+        "label": "Load test run",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "timescaledb"
+        },
+        "definition": "SELECT run_id AS __value, run_id AS __text FROM load_test_runs ORDER BY started_at DESC",
+        "query": "SELECT run_id AS __value, run_id AS __text FROM load_test_runs ORDER BY started_at DESC",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "hide": 0,
+        "refresh": 1,
+        "skipUrlSync": false
+      },
+      {
+        "name": "benchmark_id",
+        "label": "Chart benchmark",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "timescaledb"
+        },
+        "definition": "SELECT DISTINCT benchmark_id AS __value, benchmark_id AS __text FROM chart_benchmark_results ORDER BY 1 DESC",
+        "query": "SELECT DISTINCT benchmark_id AS __value, benchmark_id AS __text FROM chart_benchmark_results ORDER BY 1 DESC",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "hide": 0,
+        "refresh": 1,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Ingestion throughput (samples/s)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(ts, '${bucket_interval}'), AVG(write_rate) AS value, run_id AS metric FROM load_test_observations WHERE $__timeFilter(ts) AND run_id ~ '${run_id:regex}' GROUP BY 1, run_id ORDER BY 1, run_id"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Grafana chart latency (p95 of four requests per observation)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(ts, '${bucket_interval}'), AVG(query_p95_ms) AS value, run_id AS metric FROM load_test_observations WHERE $__timeFilter(ts) AND run_id ~ '${run_id:regex}' GROUP BY 1, run_id ORDER BY 1, run_id"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Stack CPU (Docker snapshots; 100% = one core)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(ts, '${bucket_interval}'), AVG(cpu_percent) AS value, run_id AS metric FROM load_test_observations WHERE $__timeFilter(ts) AND run_id ~ '${run_id:regex}' GROUP BY 1, run_id ORDER BY 1, run_id"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Stack memory (% of Docker memory; snapshots)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(ts, '${bucket_interval}'), AVG(memory_percent) AS value, run_id AS metric FROM load_test_observations WHERE $__timeFilter(ts) AND run_id ~ '${run_id:regex}' GROUP BY 1, run_id ORDER BY 1, run_id"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Concurrent simulated services",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(ts, '${bucket_interval}'), AVG(services) AS value, run_id AS metric FROM load_test_observations WHERE $__timeFilter(ts) AND run_id ~ '${run_id:regex}' GROUP BY 1, run_id ORDER BY 1, run_id"
+        }
+      ]
+    },
+    {
+      "description": "Maximum observed error counts per query interval and load run.",
+      "id": 6,
+      "title": "Observed errors (scrape status and chart requests)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(ts, '${bucket_interval}'), MAX(scrape_errors) AS scrape_errors, MAX(query_errors) AS query_errors, run_id AS metric FROM load_test_observations WHERE $__timeFilter(ts) AND run_id ~ '${run_id:regex}' GROUP BY 1, run_id ORDER BY 1, run_id"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Load test stage summary",
+      "description": "Persisted stage summaries from each load run. Select a run above to focus the table.",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT run_id, services, expected_samples_per_second, mean_samples_per_second, chart_p95_ms, chart_requests, chart_errors, max_scrape_errors FROM load_test_stage_results WHERE run_id ~ '${run_id:regex}' ORDER BY run_id, services"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "One-year Grafana chart response time",
+      "description": "Persisted timings from scripts/one_year_chart_test.py. This measures the complete Grafana datasource HTTP request, not only PostgreSQL execution time.",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT benchmark_id, service_id, query_name, range_days, scrape_interval_seconds, metric_count, sample_rows, ROUND(response_ms::numeric, 1) AS response_ms, result_rows, status, error FROM chart_benchmark_results WHERE benchmark_id ~ '${benchmark_id:regex}' ORDER BY finished_at DESC, service_id"
+        }
+      ]
+    }
+  ]
+}

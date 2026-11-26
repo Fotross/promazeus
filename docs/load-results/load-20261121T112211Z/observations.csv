@@ -1,0 +1,22 @@
+ts,run_id,services,write_rate,query_p95_ms,scrape_errors,query_errors,cpu_percent,memory_percent,scrape_error_details
+2026-11-21T11:22:37.801736+00:00,load-20261121T112211Z,250,1403.2062093854238,108.24520799360471,0,0,403.04,41.24,
+2026-11-21T11:22:50.733350+00:00,load-20261121T112211Z,250,715.241401028331,27.893791993847117,53,0,393.84999999999997,41.83,"[{""id"":13064,""last_error"":""Get \""http://host.docker.internal:53863/metrics/11\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13069,""last_error"":""Get \""http://host.docker.internal:53863/metrics/16\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13070,""last_error"":""Get \""http://host.docker.internal:53863/metrics/17\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13071,""last_error"":""Get \""http://host.docker.internal:53863/metrics/18\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13073,""last_error"":""Get \""http://host.docker.internal:53863/metrics/20\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13079,""last_error"":""Get \""http://host.docker.internal:53863/metrics/26\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13080,""last_error"":""Get \""http://host.docker.internal:53863/metrics/27\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13087,""last_error"":""Get \""http://host.docker.internal:53863/metrics/34\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13088,""last_error"":""Get \""http://host.docker.internal:53863/metrics/35\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13098,""last_error"":""Get \""http://host.docker.internal:53863/metrics/45\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}]"
+2026-11-21T11:23:04.397631+00:00,load-20261121T112211Z,250,396.4300624893192,60.09891600115225,67,0,570.63,42.7,"[{""id"":13053,""last_error"":""Get \""http://host.docker.internal:53863/metrics/0\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13056,""last_error"":""Get \""http://host.docker.internal:53863/metrics/3\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13060,""last_error"":""Get \""http://host.docker.internal:53863/metrics/7\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13062,""last_error"":""Get \""http://host.docker.internal:53863/metrics/9\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13069,""last_error"":""Get \""http://host.docker.internal:53863/metrics/16\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13076,""last_error"":""Get \""http://host.docker.internal:53863/metrics/23\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13078,""last_error"":""Get \""http://host.docker.internal:53863/metrics/25\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13083,""last_error"":""Get \""http://host.docker.internal:53863/metrics/30\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13087,""last_error"":""Get \""http://host.docker.internal:53863/metrics/34\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}, 
+ {""id"":13091,""last_error"":""Get \""http://host.docker.internal:53863/metrics/38\"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)""}]"

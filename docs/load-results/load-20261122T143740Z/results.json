@@ -1,0 +1,484 @@
+{
+  "run_id": "load-20261122T143740Z",
+  "hardware": "CPUs=11 MemoryBytes=8217825280 Architecture=aarch64",
+  "duration_per_stage_seconds": 30,
+  "summaries": [
+    {
+      "services": 10,
+      "interval_seconds": 1,
+      "expected_samples_per_second": 70.0,
+      "mean_samples_per_second": 70.48136486443079,
+      "chart_p95_ms": 26.722875001723878,
+      "chart_requests": 16,
+      "chart_errors": 0,
+      "max_scrape_errors": 0
+    },
+    {
+      "services": 50,
+      "interval_seconds": 1,
+      "expected_samples_per_second": 350.0,
+      "mean_samples_per_second": 241.55109163170306,
+      "chart_p95_ms": 25.60404200630728,
+      "chart_requests": 16,
+      "chart_errors": 0,
+      "max_scrape_errors": 0
+    }
+  ],
+  "observations": [
+    {
+      "ts": "2026-11-22T14:37:51.529349+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 10,
+      "write_rate": 71.77069128722954,
+      "query_p95_ms": 24.177875005989335,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 10.68,
+      "memory_percent": 3.78
+    },
+    {
+      "ts": "2026-11-22T14:37:58.531789+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 10,
+      "write_rate": 69.58793181117063,
+      "query_p95_ms": 17.327917012153193,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 9.07,
+      "memory_percent": 3.78
+    },
+    {
+      "ts": "2026-11-22T14:38:06.572390+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 10,
+      "write_rate": 70.70718513209655,
+      "query_p95_ms": 18.641041999217123,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 9.92,
+      "memory_percent": 3.79
+    },
+    {
+      "ts": "2026-11-22T14:38:14.596601+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 10,
+      "write_rate": 69.85965122722641,
+      "query_p95_ms": 26.722875001723878,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 15.65,
+      "memory_percent": 3.92
+    },
+    {
+      "ts": "2026-11-22T14:38:24.968997+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 50,
+      "write_rate": 348.3968316568453,
+      "query_p95_ms": 20.429958996828645,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 19.97,
+      "memory_percent": 3.8
+    },
+    {
+      "ts": "2026-11-22T14:38:32.524334+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 50,
+      "write_rate": 288.411223556617,
+      "query_p95_ms": 22.570625005755574,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 10.07,
+      "memory_percent": 3.81
+    },
+    {
+      "ts": "2026-11-22T14:38:40.575437+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 50,
+      "write_rate": 76.38338226277507,
+      "query_p95_ms": 25.60404200630728,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 15.24,
+      "memory_percent": 3.84
+    },
+    {
+      "ts": "2026-11-22T14:38:48.632233+00:00",
+      "run_id": "load-20261122T143740Z",
+      "services": 50,
+      "write_rate": 253.01292905057488,
+      "query_p95_ms": 20.278249998227693,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 15.15,
+      "memory_percent": 3.86
+    }
+  ],
+  "resources": [
+    {
+      "ts": 1795358271.52927,
+      "services": 10,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.92%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.77MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "84.4MB / 66.9MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 377MB",
+          "CPUPerc": "3.81%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.72%",
+          "MemUsage": "134.6MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "54.1MB / 39.1MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.95%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.7MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.2MB / 2.83MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358278.531724,
+      "services": 10,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.32%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.73MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "84.6MB / 67.1MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 378MB",
+          "CPUPerc": "2.90%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.72%",
+          "MemUsage": "134.7MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "54.2MB / 39.1MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.85%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.7MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.2MB / 2.84MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358286.572317,
+      "services": 10,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.81%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.16%",
+          "MemUsage": "12.27MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "84.8MB / 67.2MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 378MB",
+          "CPUPerc": "3.41%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.72%",
+          "MemUsage": "134.9MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "54.3MB / 39.1MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.70%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.7MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.2MB / 2.85MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358294.596506,
+      "services": 10,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.31%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.16%",
+          "MemUsage": "12.39MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "85MB / 67.4MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 379MB",
+          "CPUPerc": "9.66%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.85%",
+          "MemUsage": "144.9MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "54.4MB / 39.2MB",
+          "PIDs": "18"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.68%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.3MB / 2.88MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358304.9689658,
+      "services": 50,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "12.18%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.16%",
+          "MemUsage": "12.71MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "85.9MB / 68.3MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 380MB",
+          "CPUPerc": "6.30%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.73%",
+          "MemUsage": "135.7MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "54.9MB / 39.5MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.49%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.7MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.3MB / 2.89MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358312.524276,
+      "services": 50,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "5.38%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.17%",
+          "MemUsage": "13.56MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "86.4MB / 68.8MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 380MB",
+          "CPUPerc": "2.95%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.73%",
+          "MemUsage": "135.7MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "55.2MB / 39.6MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.74%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.7MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.3MB / 2.9MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358320.575379,
+      "services": 50,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "8.73%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.19%",
+          "MemUsage": "15.25MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "86.6MB / 69.1MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 381MB",
+          "CPUPerc": "4.82%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.74%",
+          "MemUsage": "136.2MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "55.4MB / 39.7MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.69%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.6MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.3MB / 2.92MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358328.632159,
+      "services": 50,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "8.83%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.21%",
+          "MemUsage": "16.25MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "87.2MB / 69.6MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 383MB",
+          "CPUPerc": "4.78%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.74%",
+          "MemUsage": "136.5MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "55.7MB / 39.8MB",
+          "PIDs": "17"
+        },
+        {
+          "BlockIO": "2.83MB / 2.67MB",
+          "CPUPerc": "1.54%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.91%",
+          "MemUsage": "149.6MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "20.3MB / 2.93MB",
+          "PIDs": "17"
+        }
+      ]
+    }
+  ],
+  "service_ids": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "limitations": "Short local test, seven gauge metrics per service, 1-second scrapes, four concurrent chart requests per observation. Not a maximum-capacity or one-year-history benchmark. Host-side Python simulator shares machine resources. CPU/memory snapshots are collected after each query batch, not continuously."
+}

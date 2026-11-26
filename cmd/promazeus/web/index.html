@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promazeus</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#e8eef5;background:#0f1720}body{max-width:1100px;margin:0 auto;padding:32px}h1{margin:0 0 8px}p{color:#9fb0c0}.card{background:#17222d;border:1px solid #293a49;border-radius:12px;padding:20px;margin:20px 0}form{display:grid;grid-template-columns:1.2fr 2fr 120px auto;gap:12px}input,button{border:1px solid #385065;border-radius:8px;padding:11px;background:#101923;color:inherit}button{background:#39b78f;border:0;color:#06251c;font-weight:700;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #293a49}small{color:#9fb0c0}.empty{text-align:center;color:#9fb0c0;padding:24px}.actions{display:flex;gap:8px;align-items:center}@media(max-width:700px){form{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <h1>Promazeus</h1><p>Register services that expose Prometheus metrics. Samples are stored in TimescaleDB and charted in Grafana.</p>
+  <div class="card"><h2>Add service</h2><form id="service-form"><input name="name" placeholder="Service name" required><input name="target_url" type="url" placeholder="http://host:port/metrics" required><input name="interval_seconds" type="number" min="1" max="3600" value="15"><button>Add service</button></form><p id="message"></p></div>
+  <div class="card"><div class="actions"><h2 style="margin-right:auto">Services</h2><a href="http://localhost:3000/d/promazeus/metrics-overview" target="_blank" rel="noopener"><button type="button">Open Grafana</button></a><a href="http://localhost:3000/d/promazeus-load" target="_blank" rel="noopener"><button type="button">Load test results</button></a></div><table><thead><tr><th>Name</th><th>Target</th><th>Interval</th><th>Status</th><th></th></tr></thead><tbody id="services"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>
+  <script>
+    const table=document.querySelector('#services'), message=document.querySelector('#message');
+    async function load(){const response=await fetch('/api/services');const services=await response.json();table.innerHTML=services.length?services.map(s=>`<tr><td><strong>${esc(s.name)}</strong></td><td><small>${esc(s.target_url)}</small></td><td>${s.interval_seconds}s</td><td>${!s.enabled?'Disabled':s.last_error?`<span title="${esc(s.last_error)}">Error</span>`:s.last_scrape_at?'Healthy':'Pending'}</td><td><button onclick="removeService(${s.id})">Remove</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No services registered yet.</td></tr>'}
+    async function removeService(id){await fetch('/api/services/'+id,{method:'DELETE'});load()}
+    document.querySelector('#service-form').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.interval_seconds=Number(data.interval_seconds);const r=await fetch('/api/services',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});message.textContent=r.ok?'Service added.':await r.text();if(r.ok){e.target.reset();e.target.interval_seconds.value=15;load()}});
+    function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))} load();setInterval(load,10000);
+  </script>
+</body></html>

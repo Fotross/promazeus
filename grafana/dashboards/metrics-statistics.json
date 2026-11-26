@@ -1,0 +1,280 @@
+{
+  "uid": "promazeus-stats",
+  "title": "Promazeus Rollup Statistics",
+  "description": "Prometheus-style range routing over precomputed 5-minute, hourly, and daily aggregates, with raw samples for short ranges. All means are weighted by original sample count.",
+  "schemaVersion": 39,
+  "version": 4,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Metrics overview",
+      "type": "link",
+      "url": "/d/promazeus",
+      "includeVars": true,
+      "keepTime": true
+    },
+    {
+      "title": "Metric resolutions",
+      "type": "link",
+      "url": "/d/promazeus-resolution",
+      "includeVars": true,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "bucket_interval",
+        "label": "Query interval",
+        "type": "interval",
+        "query": "1s,5s,10s,30s,1m,5m,15m,30m,1h,6h,12h,1d",
+        "auto": true,
+        "auto_count": 1000,
+        "auto_min": "1s",
+        "current": {
+          "selected": false,
+          "text": "30s",
+          "value": "30s"
+        },
+        "options": [
+          {
+            "selected": false,
+            "text": "auto",
+            "value": "$__auto_interval_bucket_interval"
+          },
+          {
+            "selected": false,
+            "text": "1s",
+            "value": "1s"
+          },
+          {
+            "selected": false,
+            "text": "5s",
+            "value": "5s"
+          },
+          {
+            "selected": false,
+            "text": "10s",
+            "value": "10s"
+          },
+          {
+            "selected": true,
+            "text": "30s",
+            "value": "30s"
+          },
+          {
+            "selected": false,
+            "text": "1m",
+            "value": "1m"
+          },
+          {
+            "selected": false,
+            "text": "5m",
+            "value": "5m"
+          },
+          {
+            "selected": false,
+            "text": "15m",
+            "value": "15m"
+          },
+          {
+            "selected": false,
+            "text": "30m",
+            "value": "30m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          },
+          {
+            "selected": false,
+            "text": "6h",
+            "value": "6h"
+          },
+          {
+            "selected": false,
+            "text": "12h",
+            "value": "12h"
+          },
+          {
+            "selected": false,
+            "text": "1d",
+            "value": "1d"
+          }
+        ],
+        "hide": 0,
+        "refresh": 2,
+        "skipUrlSync": false
+      },
+      {
+        "name": "service_id",
+        "label": "Service",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "timescaledb"
+        },
+        "definition": "SELECT id AS __value, name AS __text FROM services ORDER BY name",
+        "query": "SELECT id AS __value, name AS __text FROM services ORDER BY name",
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "refresh": 1
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Historical minimum / weighted average / maximum",
+      "description": "Extrema and sample-weighted averages of compacted buckets. All metric labels are preserved. No recent raw rows are included or counted twice.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "interval": "30s",
+      "maxDataPoints": 1000,
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(bucket_start, '${bucket_interval}'), metric_name || ' ' || labels::text || ' avg' AS metric, SUM(avg_value * sample_count) / NULLIF(SUM(sample_count), 0) AS value FROM metric_samples_statistics_range($__timeFrom(), $__timeTo(), ${service_id}) WHERE $__timeFilter(bucket_start) AND service_id = ${service_id} GROUP BY 1, metric_name, labels ORDER BY 1, 2"
+        },
+        {
+          "refId": "B",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(bucket_start, '${bucket_interval}'), metric_name || ' ' || labels::text || ' min' AS metric, MIN(min_value) AS value FROM metric_samples_statistics_range($__timeFrom(), $__timeTo(), ${service_id}) WHERE $__timeFilter(bucket_start) AND service_id = ${service_id} GROUP BY 1, metric_name, labels ORDER BY 1, 2"
+        },
+        {
+          "refId": "C",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(bucket_start, '${bucket_interval}'), metric_name || ' ' || labels::text || ' max' AS metric, MAX(max_value) AS value FROM metric_samples_statistics_range($__timeFrom(), $__timeTo(), ${service_id}) WHERE $__timeFilter(bucket_start) AND service_id = ${service_id} GROUP BY 1, metric_name, labels ORDER BY 1, 2"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Original samples represented",
+      "description": "Original observation count per series and display interval, not the number of stored rollup rows.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "interval": "30s",
+      "maxDataPoints": 1000,
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(bucket_start, '${bucket_interval}'), metric_name || ' ' || labels::text AS metric, SUM(sample_count) AS value FROM metric_samples_statistics_range($__timeFrom(), $__timeTo(), ${service_id}) WHERE $__timeFilter(bucket_start) AND service_id = ${service_id} GROUP BY 1, metric_name, labels ORDER BY 1, 2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Original samples per stored rollup row",
+      "description": "Row reduction factor, not disk compression ratio. A value of 30 means one stored bucket represents 30 original samples on average.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "interval": "30s",
+      "maxDataPoints": 1000,
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(bucket_start, '${bucket_interval}'), metric_name || ' ' || labels::text AS metric, SUM(sample_count)::double precision / NULLIF(COUNT(*), 0) AS value FROM metric_samples_statistics_range($__timeFrom(), $__timeTo(), ${service_id}) WHERE $__timeFilter(bucket_start) AND service_id = ${service_id} GROUP BY 1, metric_name, labels ORDER BY 1, 2"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Historical series summary (selected range)",
+      "description": "Label-aware summary of compacted history in the selected time range. No rows is normal until this service has compacted data.",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT metric_name, labels::text AS labels, MIN(min_value) AS minimum, SUM(avg_value * sample_count) / NULLIF(SUM(sample_count), 0) AS weighted_average, MAX(max_value) AS maximum, SUM(sample_count) AS original_samples, COUNT(*) AS stored_buckets FROM metric_samples_statistics_range($__timeFrom(), $__timeTo(), ${service_id}) WHERE $__timeFilter(bucket_start) AND service_id = ${service_id} GROUP BY metric_name, labels ORDER BY metric_name, labels"
+        }
+      ]
+    }
+  ]
+}

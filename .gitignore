@@ -1,0 +1,37 @@
+# IDE and editor state
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Go build and test output
+bin/
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Local runtime data and logs
+*.log
+tmp/
+data/
+docker-data/
+

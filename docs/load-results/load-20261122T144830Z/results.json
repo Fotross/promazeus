@@ -1,0 +1,529 @@
+{
+  "run_id": "load-20261122T144830Z",
+  "hardware": "CPUs=11 MemoryBytes=8217825280 Architecture=aarch64",
+  "duration_per_stage_seconds": 60,
+  "summaries": [
+    {
+      "services": 100,
+      "interval_seconds": 1,
+      "expected_samples_per_second": 700.0,
+      "mean_samples_per_second": 402.0283287597863,
+      "chart_p95_ms": 39.18708401033655,
+      "chart_requests": 32,
+      "chart_errors": 0,
+      "max_scrape_errors": 11
+    }
+  ],
+  "observations": [
+    {
+      "ts": "2026-11-22T14:48:41.754180+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 698.3283849029692,
+      "query_p95_ms": 20.992042002035305,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 26.14,
+      "memory_percent": 3.91
+    },
+    {
+      "ts": "2026-11-22T14:48:48.909800+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 688.7935730201306,
+      "query_p95_ms": 22.22679101396352,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 59.74,
+      "memory_percent": 3.93
+    },
+    {
+      "ts": "2026-11-22T14:48:56.991429+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 306.3154632714151,
+      "query_p95_ms": 22.729166987119243,
+      "scrape_errors": 0,
+      "query_errors": 0,
+      "cpu_percent": 16.14,
+      "memory_percent": 3.95
+    },
+    {
+      "ts": "2026-11-22T14:49:05.079311+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 415.309659247608,
+      "query_p95_ms": 24.419334004051052,
+      "scrape_errors": 1,
+      "query_errors": 0,
+      "cpu_percent": 18.740000000000002,
+      "memory_percent": 3.98,
+      "scrape_error_details": "[{\"id\":76,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/16\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}]"
+    },
+    {
+      "ts": "2026-11-22T14:49:12.857093+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 129.37093532047922,
+      "query_p95_ms": 39.192625001305714,
+      "scrape_errors": 4,
+      "query_errors": 0,
+      "cpu_percent": 20.61,
+      "memory_percent": 4.0,
+      "scrape_error_details": "[{\"id\":67,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/7\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":63,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/3\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":61,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/1\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":124,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/64\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":104,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/44\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":102,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/42\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":139,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/79\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":148,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/88\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":109,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/49\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":87,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/27\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}]"
+    },
+    {
+      "ts": "2026-11-22T14:49:21.021987+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 328.59097337442125,
+      "query_p95_ms": 18.851583008654416,
+      "scrape_errors": 11,
+      "query_errors": 0,
+      "cpu_percent": 25.95,
+      "memory_percent": 4.05,
+      "scrape_error_details": "[{\"id\":67,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/7\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":63,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/3\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":61,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/1\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":104,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/44\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":124,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/64\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":102,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/42\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":132,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/72\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":139,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/79\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":135,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/75\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":87,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/27\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}]"
+    },
+    {
+      "ts": "2026-11-22T14:49:28.224290+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 283.9848074910863,
+      "query_p95_ms": 28.457333988626488,
+      "scrape_errors": 8,
+      "query_errors": 0,
+      "cpu_percent": 18.66,
+      "memory_percent": 4.069999999999999,
+      "scrape_error_details": "[{\"id\":72,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/12\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":61,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/1\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":123,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/63\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":104,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/44\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":81,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/21\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":113,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/53\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":82,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/22\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":101,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/41\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":132,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/72\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":131,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/71\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}]"
+    },
+    {
+      "ts": "2026-11-22T14:49:36.731721+00:00",
+      "run_id": "load-20261122T144830Z",
+      "services": 100,
+      "write_rate": 365.5328334501805,
+      "query_p95_ms": 37.843458994757384,
+      "scrape_errors": 3,
+      "query_errors": 0,
+      "cpu_percent": 15.329999999999998,
+      "memory_percent": 4.069999999999999,
+      "scrape_error_details": "[{\"id\":68,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/8\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":131,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/71\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}, \n {\"id\":91,\"last_error\":\"Get \\\"http://host.docker.internal:63407/metrics/31\\\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)\"}]"
+    }
+  ],
+  "resources": [
+    {
+      "ts": 1795358921.754047,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "14.63%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.18%",
+          "MemUsage": "13.94MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "93.8MB / 74.7MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 410MB",
+          "CPUPerc": "10.23%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.84%",
+          "MemUsage": "144.4MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "59.3MB / 42.6MB",
+          "PIDs": "18"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "1.28%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.2MB / 3.35MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358928.909763,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "17.14%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.20%",
+          "MemUsage": "15.34MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "94.9MB / 75.8MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 430MB",
+          "CPUPerc": "41.33%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.84%",
+          "MemUsage": "144.4MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "60MB / 42.9MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "1.27%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.3MB / 3.36MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358936.991371,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "9.58%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.21%",
+          "MemUsage": "16.31MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "95.5MB / 76.4MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 434MB",
+          "CPUPerc": "5.14%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.85%",
+          "MemUsage": "144.8MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "60.3MB / 43.1MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "1.42%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.3MB / 3.37MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358945.0792892,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "10.48%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.23%",
+          "MemUsage": "18.03MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "96.4MB / 77.3MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 441MB",
+          "CPUPerc": "6.53%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.86%",
+          "MemUsage": "146.1MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "60.9MB / 43.3MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "1.73%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.3MB / 3.39MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358952.857024,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "9.32%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.24%",
+          "MemUsage": "18.97MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "96.7MB / 77.6MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 444MB",
+          "CPUPerc": "9.44%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.87%",
+          "MemUsage": "146.5MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "61.1MB / 43.5MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "1.85%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.3MB / 3.41MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358961.021923,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "11.65%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.29%",
+          "MemUsage": "22.81MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "97.6MB / 78.4MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 453MB",
+          "CPUPerc": "10.34%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.87%",
+          "MemUsage": "146.7MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "61.5MB / 43.7MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "3.96%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.4MB / 3.42MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358968.224195,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "9.73%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.30%",
+          "MemUsage": "23.72MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "98.1MB / 79MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 457MB",
+          "CPUPerc": "6.35%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.88%",
+          "MemUsage": "147.1MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "61.9MB / 43.9MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "2.58%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.4MB / 3.44MB",
+          "PIDs": "17"
+        }
+      ]
+    },
+    {
+      "ts": 1795358976.731658,
+      "services": 100,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "8.61%",
+          "Container": "promazeus-promazeus-1",
+          "ID": "a6e4a1391a22",
+          "MemPerc": "0.30%",
+          "MemUsage": "23.28MiB / 7.653GiB",
+          "Name": "promazeus-promazeus-1",
+          "NetIO": "98.8MB / 79.7MB",
+          "PIDs": "13"
+        },
+        {
+          "BlockIO": "0B / 463MB",
+          "CPUPerc": "4.43%",
+          "Container": "promazeus-timescaledb-1",
+          "ID": "cbc7ffa1bb58",
+          "MemPerc": "1.89%",
+          "MemUsage": "147.8MiB / 7.653GiB",
+          "Name": "promazeus-timescaledb-1",
+          "NetIO": "62.3MB / 44.1MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "2.87MB / 2.85MB",
+          "CPUPerc": "2.29%",
+          "Container": "promazeus-grafana-1",
+          "ID": "46a8a4772561",
+          "MemPerc": "1.88%",
+          "MemUsage": "147.7MiB / 7.653GiB",
+          "Name": "promazeus-grafana-1",
+          "NetIO": "21.4MB / 3.45MB",
+          "PIDs": "17"
+        }
+      ]
+    }
+  ],
+  "service_ids": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+  ],
+  "limitations": "Short local test, seven gauge metrics per service, 1-second scrapes, four concurrent chart requests per observation. Not a maximum-capacity or one-year-history benchmark. Host-side Python simulator shares machine resources. CPU/memory snapshots are collected after each query batch, not continuously."
+}

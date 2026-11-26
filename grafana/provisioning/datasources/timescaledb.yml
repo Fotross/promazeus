@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: Promazeus TimescaleDB
+    uid: timescaledb
+    type: postgres
+    access: proxy
+    url: timescaledb:5432
+    user: promazeus
+    jsonData:
+      database: promazeus
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: true
+    secureJsonData:
+      password: promazeus
